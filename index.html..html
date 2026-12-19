@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leticia Aniele | Business Administration Student & Future Spa Entrepreneur</title>
+  <meta name="description" content="Personal portfolio of Leticia Aniele, Bachelor of Arts in Business Administration student at Oikos University, passionate about aesthetics, beauty, and wellness.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --ivory: #faf7f2;
+      --blush: #e8d5c4;
+      --rose: #c9a9a0;
+      --gold: #c4a484;
+      --gold-light: #e0c9a6;
+      --charcoal: #2c2825;
+      --soft-gray: #5a524c;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+
+    /* Navigation */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(196, 164, 132, 0.2);
+      padding: 1rem 0;
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; letter-spacing: 1px; color: var(--charcoal); }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--soft-gray); font-weight: 400; font-size: 0.92rem; letter-spacing: 0.3px; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--charcoal); cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+      background: linear-gradient(135deg, rgba(250,247,242,0.92) 0%, rgba(232,213,196,0.35) 100%);
+      padding: 7rem 2rem 4rem; position: relative;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(196,164,132,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(201,169,160,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 800px; position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); margin-bottom: 1rem; letter-spacing: -0.5px; }
+    .hero h1 span { font-style: italic; color: var(--rose); }
+    .hero .subtitle { font-size: 1.2rem; color: var(--soft-gray); margin-bottom: 0.5rem; }
+    .hero .tagline { font-size: 1.1rem; color: var(--gold); margin-bottom: 2.5rem; font-weight: 500; letter-spacing: 1px; }
+    .btn {
+      display: inline-block; padding: 0.9rem 2.2rem; background: var(--charcoal); color: var(--ivory);
+      text-decoration: none; border-radius: 50px; font-weight: 500; letter-spacing: 0.5px;
+      transition: all 0.3s ease; border: 1px solid var(--charcoal);
+    }
+    .btn:hover { background: transparent; color: var(--charcoal); }
+    .btn-outline { background: transparent; color: var(--charcoal); margin-left: 1rem; }
+    .btn-outline:hover { background: var(--charcoal); color: var(--ivory); }
+
+    /* Sections */
+    section { padding: 5.5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-title { text-align: center; font-size: 2.4rem; margin-bottom: 0.8rem; }
+    .section-title::after {
+      content: ''; display: block; width: 60px; height: 2px; background: var(--gold); margin: 1rem auto 0;
+    }
+    .section-subtitle { text-align: center; color: var(--soft-gray); max-width: 620px; margin: 0 auto 3rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: center; }
+    .about-image {
+      background: linear-gradient(145deg, var(--blush), var(--gold-light));
+      height: 380px; border-radius: 20px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-image::before {
+      content: 'LA'; font-family: 'Playfair Display', serif; font-size: 7rem;
+      color: rgba(255,255,255,0.35); font-weight: 700;
+    }
+    .about-content h3 { font-size: 1.7rem; margin-bottom: 1.2rem; }
+    .about-content p { margin-bottom: 1.1rem; color: var(--soft-gray); }
+
+    /* Icon Cards Grid */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+    .icon-card {
+      background: var(--white);
+      padding: 2.2rem 1.6rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(44, 40, 37, 0.05);
+      border: 1px solid rgba(196, 164, 132, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .icon-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(44, 40, 37, 0.08); }
+    .icon-card i {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .icon-card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+    .icon-card p { color: var(--soft-gray); font-size: 0.95rem; }
+
+    /* Goals two-column */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .goal-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 8px 30px rgba(44, 40, 37, 0.05);
+    }
+    .goal-card i { font-size: 1.8rem; color: var(--gold); margin-bottom: 1rem; display: block; }
+    .goal-card h3 { font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .goal-card p { color: var(--soft-gray); }
+
+    /* Education cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1rem; }
+    .card {
+      background: var(--white); padding: 2.2rem 1.8rem; border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(44, 40, 37, 0.05);
+      border: 1px solid rgba(196, 164, 132, 0.15);
+    }
+    .card i { font-size: 1.9rem; color: var(--gold); margin-bottom: 1rem; display: block; }
+    .card h3 { font-size: 1.35rem; margin-bottom: 0.7rem; }
+    .card p { color: var(--soft-gray); }
+
+    /* Interests */
+    .interests { background: linear-gradient(to bottom, var(--ivory), #f5efe8); }
+    .interest-list { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-top: 1.5rem; }
+    .interest-item {
+      background: var(--white); padding: 0.7rem 1.4rem; border-radius: 50px;
+      border: 1px solid var(--blush); color: var(--soft-gray); font-weight: 400; font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact { text-align: center; background: var(--charcoal); color: var(--ivory); }
+    .contact .section-title, .contact .section-title::after { color: var(--ivory); }
+    .contact .section-title::after { background: var(--gold-light); }
+    .contact p { max-width: 520px; margin: 1rem auto; opacity: 0.9; }
+
+    footer { background: #1f1c1a; color: rgba(255,255,255,0.6); text-align: center; padding: 2rem; font-size: 0.9rem; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0; background: var(--ivory);
+        flex-direction: column; align-items: center; padding: 1.5rem 0; gap: 1rem;
+        border-bottom: 1px solid rgba(196, 164, 132, 0.2); display: none;
+      }
+      .nav-links.active { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { height: 280px; }
+      .goals-grid { grid-template-columns: 1fr; }
+      .btn-outline { margin-left: 0; margin-top: 1rem; display: inline-block; }
+      .hero { padding-top: 6.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Leticia <span>Aniele</span></div>
+      <button class="menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#values">Values</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <p class="subtitle">Business Administration Student</p>
+      <h1>Leticia <span>Aniele</span></h1>
+      <p class="tagline">Aspiring Spa Entrepreneur | Beauty & Wellness Enthusiast</p>
+      <a href="#about" class="btn">Discover My Story</a>
+      <a href="#goals" class="btn btn-outline">My Goals</a>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Ambitious, driven, and passionate about creating refined experiences in beauty and wellness.</p>
+      <div class="about-grid">
+        <div class="about-image"></div>
+        <div class="about-content">
+          <h3>Hello, I'm Leticia</h3>
+          <p>I am an undergraduate student pursuing a Bachelor of Arts in Business Administration at Oikos University. Ambitious and driven by nature, I approach both my studies and personal growth with focus and intention.</p>
+          <p>I am deeply interested in aesthetics, beauty, and wellness. My goal is to open and lead my own boutique spa that offers elegant, personalized care. Through my business education I am building the foundation needed to turn this vision into reality while developing a strong personal brand rooted in excellence and quality.</p>
+          <p>Outside of academics, I enjoy skincare and beauty routines as a meaningful form of self-care and continued learning in the field I love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" style="background: #f5efe8;">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">Strengths that support both my academic journey and entrepreneurial aspirations.</p>
+      <div class="icon-grid">
+        <div class="icon-card">
+          <i class="fas fa-tasks"></i>
+          <h3>Organization</h3>
+          <p>Strong ability to structure tasks, manage priorities, and keep projects clear and efficient.</p>
+        </div>
+        <div class="icon-card">
+          <i class="fas fa-calendar-check"></i>
+          <h3>Planning</h3>
+          <p>Thoughtful planning that helps turn ideas into well-executed steps toward long-term goals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section id="hobbies">
+    <div class="container">
+      <h2 class="section-title">Hobbies</h2>
+      <p class="section-subtitle">Personal practices that nurture my interest in beauty and self-care.</p>
+      <div class="icon-grid">
+        <div class="icon-card">
+          <i class="fas fa-spa"></i>
+          <h3>Skincare Routines</h3>
+          <p>Enjoying dedicated skincare rituals as a form of self-care and ongoing exploration of products and techniques.</p>
+        </div>
+        <div class="icon-card">
+          <i class="fas fa-magic"></i>
+          <h3>Beauty Practices</h3>
+          <p>Engaging with beauty routines that inspire creativity and deepen my understanding of aesthetics and wellness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section id="values" style="background: #f5efe8;">
+    <div class="container">
+      <h2 class="section-title">Values</h2>
+      <p class="section-subtitle">Principles that guide my decisions and the standards I set for myself.</p>
+      <div class="icon-grid">
+        <div class="icon-card">
+          <i class="fas fa-gem"></i>
+          <h3>Excellence</h3>
+          <p>A commitment to high standards in both personal growth and the quality of work I aim to deliver.</p>
+        </div>
+        <div class="icon-card">
+          <i class="fas fa-award"></i>
+          <h3>Quality</h3>
+          <p>Prioritizing thoughtful details and genuine care so that every experience reflects refinement and purpose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section id="goals">
+    <div class="container">
+      <h2 class="section-title">Goals</h2>
+      <p class="section-subtitle">Personal and professional aspirations that shape my path forward.</p>
+      <div class="goals-grid">
+        <div class="goal-card">
+          <i class="fas fa-user-tie"></i>
+          <h3>Personal Goals</h3>
+          <p>Build a strong personal brand that reflects authenticity, professionalism, and a genuine passion for beauty and wellness. Continue growing through intentional learning and self-development while maintaining high standards of excellence and quality in everything I pursue.</p>
+        </div>
+        <div class="goal-card">
+          <i class="fas fa-spa"></i>
+          <h3>Professional Goals</h3>
+          <p>Graduate with a Bachelor of Arts in Business Administration from Oikos University and apply that knowledge to open and lead my own boutique spa. Create an elegant space focused on personalized aesthetic and wellness experiences that help clients feel confident and cared for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" style="background: #f5efe8;">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">Building a strong foundation in business to support my entrepreneurial vision.</p>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-university"></i>
+          <h3>Oikos University</h3>
+          <p><strong>Bachelor of Arts in Business Administration</strong></p>
+          <p style="margin-top: 0.8rem;">Studying management, marketing, finance, and entrepreneurship to prepare for launching and managing a successful aesthetics and wellness business.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-graduation-cap"></i>
+          <h3>Academic Focus</h3>
+          <p>Relevant areas include business strategy, customer experience, operations, and small business development — essential skills for creating a refined and sustainable spa concept.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests" class="interests">
+    <div class="container">
+      <h2 class="section-title">Areas of Interest</h2>
+      <p class="section-subtitle">Topics that continue to inspire my professional direction.</p>
+      <div class="interest-list">
+        <span class="interest-item">Aesthetics</span>
+        <span class="interest-item">Beauty & Skincare</span>
+        <span class="interest-item">Wellness</span>
+        <span class="interest-item">Spa Concepts</span>
+        <span class="interest-item">Personal Branding</span>
+        <span class="interest-item">Entrepreneurship</span>
+        <span class="interest-item">Client Experience</span>
+        <span class="interest-item">Self-Care</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">Let's Connect</h2>
+      <p>I am always open to conversations about business, aesthetics, wellness, and entrepreneurial opportunities.</p>
+      <p style="font-weight: 500; margin-top: 1.5rem;">Leticia Aniele</p>
+      <p>Business Administration Student<br>Oikos University</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Leticia Aniele. All rights reserved. | Created for BUS 241 Final Project</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>
